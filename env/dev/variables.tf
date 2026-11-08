@@ -8,3 +8,9 @@ variable "config" {
     project_name    = string
   })
 }
+
+variable "network" {
+    type = object({
+    address_space = list(string)
+    })
+}
