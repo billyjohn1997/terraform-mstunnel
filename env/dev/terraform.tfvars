@@ -8,5 +8,74 @@ config = {
 }
 
 network = {
-    address_space = ["10.0.1.0/24"]
+  address_space = ["10.0.1.0/24"]
+}
+
+resource_groups = {
+  network = {
+    number = "001"
+  }
+  compute = {
+    number = "001"
+  }
+  storage = {
+    number = "001"
+  }
+}
+
+virtual_machines = {
+  vm1 = {
+    vm_number      = "001"
+    admin_username = "vmadmin1"
+    size           = "Standard_D2als_v6"
+    zone           = "1"
+    os_type        = "Linux"
+
+    source_image_reference = {
+      offer     = "RHEL"
+      publisher = "RedHat"
+      sku       = "9-lvm-gen2"
+      version   = "latest"
+    }
+  }
+
+  vm2 = {
+    vm_number      = "002"
+    admin_username = "vmadmin1"
+    size           = "Standard_D2als_v6"
+    zone           = "2"
+    os_type        = "Linux"
+
+    source_image_reference = {
+      offer     = "RHEL"
+      publisher = "RedHat"
+      sku       = "9-lvm-gen2"
+      version   = "latest"
+    }
+  }
+
+}
+
+subnets = {
+
+  vm = {
+    address_prefixes                = ["10.0.1.0/27"]
+    default_outbound_access_enabled = false
+  }
+
+  storage = {
+    address_prefixes                = ["10.0.1.32/27"]
+    default_outbound_access_enabled = false
+  }
+
+}
+
+fileshares = {
+
+  mt-share = {
+    name        = "mt-share"
+    access_tier = "Cool"
+    quota       = 10
+  }
+
 }
