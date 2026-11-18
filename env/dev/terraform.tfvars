@@ -61,7 +61,7 @@ virtual_machines = {
     patch_window = {
       start_date_time = "2026-11-30 12:00"
       recur_every     = "2Weeks Wednesday"
-    }    
+    }
   }
 
   # vm3 = {
