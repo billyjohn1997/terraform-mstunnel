@@ -37,6 +37,11 @@ virtual_machines = {
       sku       = "9-lvm-gen2"
       version   = "latest"
     }
+
+    patch_window = {
+      start_date_time = "2026-11-30 12:00"
+      recur_every     = "2Weeks Monday"
+    }
   }
 
   vm2 = {
@@ -52,6 +57,11 @@ virtual_machines = {
       sku       = "9-lvm-gen2"
       version   = "latest"
     }
+
+    patch_window = {
+      start_date_time = "2026-11-30 12:00"
+      recur_every     = "2Weeks Wednesday"
+    }    
   }
 
 }
