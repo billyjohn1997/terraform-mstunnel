@@ -36,14 +36,14 @@ resource "azurerm_subnet" "subnets" {
 ###=================================================================###
 
 resource "azurerm_storage_account" "fileshare" {
-  name                     = "st${var.config.region_short}${var.config.env}fileshare01"
-  resource_group_name      = azurerm_resource_group.resource_groups["storage"].name
-  location                 = var.config.region
-  account_replication_type = "LRS"
-  account_tier             = "Standard"
-  account_kind             = "StorageV2"
-  shared_access_key_enabled = false
-  public_network_access_enabled = false
+  name                            = "st${var.config.region_short}${var.config.env}fileshare01"
+  resource_group_name             = azurerm_resource_group.resource_groups["storage"].name
+  location                        = var.config.region
+  account_replication_type        = "LRS"
+  account_tier                    = "Standard"
+  account_kind                    = "StorageV2"
+  shared_access_key_enabled       = false
+  public_network_access_enabled   = false
   default_to_oauth_authentication = true
 }
 
@@ -83,16 +83,19 @@ module "avm-res-compute-virtualmachine" {
 
   for_each = var.virtual_machines
 
-  name                            = "vm-${var.config.region_short}-${var.config.env}-mst-${each.value.vm_number}"
-  resource_group_name             = azurerm_resource_group.resource_groups["compute"].name
-  location                        = var.config.region
-  zone                            = each.value.zone
-  sku_size                        = each.value.size
-  admin_username                  = each.value.admin_username
-  disable_password_authentication = false
-  os_type                         = each.value.os_type
-  source_image_reference          = each.value.source_image_reference
-  encryption_at_host_enabled      = false
+  name                                                   = "vm-${var.config.region_short}-${var.config.env}-mst-${each.value.vm_number}"
+  resource_group_name                                    = azurerm_resource_group.resource_groups["compute"].name
+  location                                               = var.config.region
+  zone                                                   = each.value.zone
+  sku_size                                               = each.value.size
+  admin_username                                         = each.value.admin_username
+  disable_password_authentication                        = false
+  os_type                                                = each.value.os_type
+  source_image_reference                                 = each.value.source_image_reference
+  encryption_at_host_enabled                             = false
+  patch_mode                                             = "AutomaticByPlatform"
+  bypass_platform_safety_checks_on_user_schedule_enabled = true
+  patch_assessment_mode                                  = "AutomaticByPlatform"
 
   managed_identities = {
     system_assigned = true
@@ -137,15 +140,15 @@ resource "azurerm_role_assignment" "rbac_share" {
 }
 
 resource "azurerm_private_endpoint" "fileshare_pe" {
-  name = "pe-file-${azurerm_storage_account.fileshare.name}"
-  location = var.config.region
+  name                = "pe-file-${azurerm_storage_account.fileshare.name}"
+  location            = var.config.region
   resource_group_name = azurerm_resource_group.resource_groups["storage"].name
-  subnet_id = azurerm_subnet.subnets["storage"].id
+  subnet_id           = azurerm_subnet.subnets["storage"].id
 
   private_service_connection {
-    name = "psc-pe-file-${azurerm_storage_account.fileshare.name}"
-    subresource_names = ["file"]
-    is_manual_connection = false
+    name                           = "psc-pe-file-${azurerm_storage_account.fileshare.name}"
+    subresource_names              = ["file"]
+    is_manual_connection           = false
     private_connection_resource_id = azurerm_storage_account.fileshare.id
   }
 }
@@ -157,84 +160,84 @@ resource "azurerm_private_endpoint" "fileshare_pe" {
 
 resource "azurerm_public_ip" "lb_pip" {
   name                = "pip-lb-${var.config.region_short}-${var.config.env}-${var.config.project_name}-001"
-  location = var.config.region
+  location            = var.config.region
   resource_group_name = azurerm_resource_group.resource_groups["network"].name
   allocation_method   = "Static"
-  sku = "Standard"
-  zones = [1, 2, 3]
+  sku                 = "Standard"
+  zones               = [1, 2, 3]
 
   domain_name_label = "platformmstunnel${var.config.env}"
 
 }
 
 resource "azurerm_lb" "load_balancer" {
-  name = "lb-${var.config.region_short}-${var.config.env}-${var.config.project_name}-001"
-  location = var.config.region
+  name                = "lb-${var.config.region_short}-${var.config.env}-${var.config.project_name}-001"
+  location            = var.config.region
   resource_group_name = azurerm_resource_group.resource_groups["network"].name
-  sku = "Standard"
-  
+  sku                 = "Standard"
+
   frontend_ip_configuration {
-    name = "LoadBalancerFrontEnd"
+    name                 = "LoadBalancerFrontEnd"
     public_ip_address_id = azurerm_public_ip.lb_pip.id
-    
-    }
+
+  }
 }
 
 resource "azurerm_lb_backend_address_pool" "be_pool" {
-  name = "beap-${var.config.env}-mstunnel"
+  name            = "beap-${var.config.env}-mstunnel"
   loadbalancer_id = azurerm_lb.load_balancer.id
-  
+
 }
 
 resource "azurerm_network_interface_backend_address_pool_association" "be_pool_assoc" {
-  
+
   for_each = module.avm-res-compute-virtualmachine
-  
+
   backend_address_pool_id = azurerm_lb_backend_address_pool.be_pool.id
-  ip_configuration_name = "ipconfig1"
-  network_interface_id = each.value.network_interfaces.nic1.id
+  ip_configuration_name   = "ipconfig1"
+  network_interface_id    = each.value.network_interfaces.nic1.id
 }
 
 resource "azurerm_lb_probe" "lb-probe" {
-  name = "mstunnel-health-probe"
-  loadbalancer_id = azurerm_lb.load_balancer.id
-  protocol = "Tcp"
-  port = 443
+  name                = "mstunnel-health-probe"
+  loadbalancer_id     = azurerm_lb.load_balancer.id
+  protocol            = "Tcp"
+  port                = 443
   interval_in_seconds = 5
-  number_of_probes = 3
+  number_of_probes    = 3
 }
 
 resource "azurerm_lb_rule" "lb-rule-tcp-443" {
-  name = "lb-rule-inbound-tcp-443"
-  loadbalancer_id = azurerm_lb.load_balancer.id
-  protocol = "Tcp"
-  frontend_port = 443
-  backend_port = 443
-  tcp_reset_enabled = true
+  name                           = "lb-rule-inbound-tcp-443"
+  loadbalancer_id                = azurerm_lb.load_balancer.id
+  protocol                       = "Tcp"
+  frontend_port                  = 443
+  backend_port                   = 443
+  tcp_reset_enabled              = true
   frontend_ip_configuration_name = azurerm_lb.load_balancer.frontend_ip_configuration[0].name
-  load_distribution = "SourceIP"
+  load_distribution              = "SourceIP"
 
   backend_address_pool_ids = [
     azurerm_lb_backend_address_pool.be_pool.id
   ]
 
   probe_id = azurerm_lb_probe.lb-probe.id
-  
+
 }
 
 resource "azurerm_lb_rule" "lb-rule-udp-443" {
-  name = "lb-rule-inbound-udp-443"
-  loadbalancer_id = azurerm_lb.load_balancer.id
-  protocol = "Udp"
-  frontend_port = 443
-  backend_port = 443
+  name                           = "lb-rule-inbound-udp-443"
+  loadbalancer_id                = azurerm_lb.load_balancer.id
+  protocol                       = "Udp"
+  frontend_port                  = 443
+  backend_port                   = 443
   frontend_ip_configuration_name = azurerm_lb.load_balancer.frontend_ip_configuration[0].name
-  load_distribution = "SourceIP"
+  load_distribution              = "SourceIP"
 
   backend_address_pool_ids = [
     azurerm_lb_backend_address_pool.be_pool.id
   ]
 
   probe_id = azurerm_lb_probe.lb-probe.id
-  
+
 }

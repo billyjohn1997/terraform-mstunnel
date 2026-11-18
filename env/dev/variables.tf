@@ -35,6 +35,12 @@ variable "virtual_machines" {
       sku       = string
       version   = string
     })
+
+    patch_window = object({
+      start_date_time = string
+      recur_every     = string
+    })
+
   }))
 
 }
