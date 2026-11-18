@@ -64,7 +64,7 @@ virtual_machines = {
     }    
   }
 
-  vm2 = {
+  vm3 = {
     vm_number      = "003"
     admin_username = "vmadmin1"
     size           = "Standard_D2als_v6"
