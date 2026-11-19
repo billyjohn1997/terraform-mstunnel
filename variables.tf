@@ -23,11 +23,12 @@ variable "resource_groups" {
 
 variable "virtual_machines" {
   type = map(object({
-    vm_number      = string
-    admin_username = string
-    size           = string
-    zone           = string
-    os_type        = string
+    vm_number          = string
+    admin_username     = string
+    size               = string
+    zone               = string
+    os_type            = string
+    private_ip_address = string
 
     source_image_reference = object({
       publisher = string

@@ -36,7 +36,8 @@ module "avm-res-compute-virtualmachine" {
         ipconfig1 = {
           name                          = "ipconfig1"
           private_ip_subnet_resource_id = azurerm_subnet.subnets["vm"].id
-          private_ip_address_allocation = "Dynamic"
+          private_ip_address_allocation = "Static"
+          private_ip_address = each.value.private_ip_address
 
         }
       }
