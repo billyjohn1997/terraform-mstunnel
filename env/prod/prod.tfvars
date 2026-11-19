@@ -30,6 +30,7 @@ virtual_machines = {
     size           = "Standard_D2als_v6"
     zone           = "1"
     os_type        = "Linux"
+    private_ip_address = "10.0.2.10"
 
     source_image_reference = {
       offer     = "RHEL"
@@ -50,6 +51,7 @@ virtual_machines = {
     size           = "Standard_D2als_v6"
     zone           = "2"
     os_type        = "Linux"
+    private_ip_address = "10.0.2.11"
 
     source_image_reference = {
       offer     = "RHEL"
@@ -70,6 +72,7 @@ virtual_machines = {
     size           = "Standard_D2als_v6"
     zone           = "3"
     os_type        = "Linux"
+    private_ip_address = "10.0.2.12"
 
     source_image_reference = {
       offer     = "RHEL"

@@ -30,6 +30,7 @@ virtual_machines = {
     size           = "Standard_D2als_v6"
     zone           = "1"
     os_type        = "Linux"
+    private_ip_address = "10.0.1.10"
 
     source_image_reference = {
       offer     = "RHEL"
@@ -50,7 +51,8 @@ virtual_machines = {
     size           = "Standard_D2als_v6"
     zone           = "2"
     os_type        = "Linux"
-
+    private_ip_address = "10.0.1.11"
+    
     source_image_reference = {
       offer     = "RHEL"
       publisher = "RedHat"
@@ -63,26 +65,6 @@ virtual_machines = {
       recur_every     = "2Weeks Wednesday"
     }
   }
-
-  # vm3 = {
-  #   vm_number      = "003"
-  #   admin_username = "vmadmin1"
-  #   size           = "Standard_D2als_v6"
-  #   zone           = "3"
-  #   os_type        = "Linux"
-
-  #   source_image_reference = {
-  #     offer     = "RHEL"
-  #     publisher = "RedHat"
-  #     sku       = "9-lvm-gen2"
-  #     version   = "latest"
-  #   }
-
-  #   patch_window = {
-  #     start_date_time = "2026-11-30 12:00"
-  #     recur_every     = "2Weeks Friday"
-  #   }    
-  # }
 }
 
 subnets = {
