@@ -1,0 +1,6 @@
+tenant_id            = "35dc418f-1c0f-4a30-8815-f766006004a6"
+subscription_id      = "74ddc624-1077-4d06-8b61-517502560d81"
+resource_group_name  = "rg-uks-prod-mgmt"
+storage_account_name = "sauksprodmgmt01"
+container_name       = "tfstatefiles"
+key                  = "terraform.tfstate"
