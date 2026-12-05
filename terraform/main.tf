@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "resource_groups" {
 resource "azurerm_virtual_network" "spoke" {
   name                = "vnet-${var.config.region_short}-${var.config.env}-${var.config.project_name}-spoke-01"
   resource_group_name = azurerm_resource_group.resource_groups["network"].name
-  location = var.config.region
+  location            = var.config.region
   address_space       = var.network.address_space
   dns_servers         = ["10.0.0.10", "10.0.0.11"]
 }
