@@ -1,0 +1,38 @@
+on:
+    workflow_dispatch:
+        
+jobs:
+    terraform-format-check:
+        runs-on: ubuntu-22.04
+        steps:
+            - name: Clone Repo
+              uses: actions/checkout@v6
+            
+            - name: Terraform FMT Check
+              run: terraform fmt -check -recursive ./terraform
+
+    terraform-plan:
+        runs-on: ubuntu-22.04
+
+        defaults:
+            run:
+                working-directory: ./terraform
+        
+        steps:
+          - name: Clone Repo
+            uses: actions/checkout@v6
+            
+          - name: Authenticate Azure
+            uses: azure/login@v3
+            with:
+                client-id: ${{ secrets.AZURE_CLIENT_ID }}
+                tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+                subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          
+          - name: Initialize Terraform
+            run: terraform init -backend-config="env/dev/backend.hcl"
+
+          - name: Terraform Plan
+            run: terraform plan -var-file="env/dev/dev.tfvars" -out tf.plan
+
+ 
