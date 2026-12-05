@@ -24,33 +24,33 @@ resource_groups = {
 }
 
 virtual_machines = {
-  vm1 = {
-    vm_number      = "001"
-    admin_username = "vmadmin1"
-    size           = "Standard_D2als_v6"
-    zone           = "1"
-    os_type        = "Linux"
-    private_ip_address = "10.0.2.10"
+  # vm1 = {
+  #   vm_number      = "001"
+  #   admin_username = "vmadmin1"
+  #   size           = "Standard_D2als_v6"
+  #   zone           = "1"
+  #   os_type        = "Linux"
+  #   private_ip_address = "10.0.2.10"
 
-    source_image_reference = {
-      offer     = "RHEL"
-      publisher = "RedHat"
-      sku       = "9-lvm-gen2"
-      version   = "latest"
-    }
+  #   source_image_reference = {
+  #     offer     = "RHEL"
+  #     publisher = "RedHat"
+  #     sku       = "9-lvm-gen2"
+  #     version   = "latest"
+  #   }
 
-    patch_window = {
-      start_date_time = "2026-12-7 23:00"
-      recur_every     = "2Weeks Monday"
-    }
-  }
+  #   patch_window = {
+  #     start_date_time = "2026-12-23 23:00"
+  #     recur_every     = "2Weeks Monday"
+  #   }
+  # }
 
   vm2 = {
-    vm_number      = "002"
-    admin_username = "vmadmin1"
-    size           = "Standard_D2als_v6"
-    zone           = "2"
-    os_type        = "Linux"
+    vm_number          = "002"
+    admin_username     = "vmadmin1"
+    size               = "Standard_D2als_v6"
+    zone               = "2"
+    os_type            = "Linux"
     private_ip_address = "10.0.2.11"
 
     source_image_reference = {
@@ -61,17 +61,17 @@ virtual_machines = {
     }
 
     patch_window = {
-      start_date_time = "2026-12-7 23:00"
+      start_date_time = "2026-12-23 23:00"
       recur_every     = "2Weeks Wednesday"
     }
   }
 
   vm3 = {
-    vm_number      = "003"
-    admin_username = "vmadmin1"
-    size           = "Standard_D2als_v6"
-    zone           = "3"
-    os_type        = "Linux"
+    vm_number          = "003"
+    admin_username     = "vmadmin1"
+    size               = "Standard_D2als_v6"
+    zone               = "3"
+    os_type            = "Linux"
     private_ip_address = "10.0.2.12"
 
     source_image_reference = {
@@ -82,7 +82,7 @@ virtual_machines = {
     }
 
     patch_window = {
-      start_date_time = "2026-12-7 23:00"
+      start_date_time = "2026-12-23 23:00"
       recur_every     = "2Weeks Friday"
     }
   }
@@ -92,12 +92,12 @@ virtual_machines = {
 subnets = {
 
   vm = {
-    address_prefixes                = ["10.0.1.0/27"]
+    address_prefixes                = ["10.0.2.0/27"]
     default_outbound_access_enabled = false
   }
 
   storage = {
-    address_prefixes                = ["10.0.1.32/27"]
+    address_prefixes                = ["10.0.2.32/27"]
     default_outbound_access_enabled = false
   }
 

@@ -1,0 +1,1 @@
+terraform init -backend-config="env/dev/backend.hcl" -reconfigure

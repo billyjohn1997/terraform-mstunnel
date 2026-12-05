@@ -25,11 +25,11 @@ resource_groups = {
 
 virtual_machines = {
   vm1 = {
-    vm_number      = "001"
-    admin_username = "vmadmin1"
-    size           = "Standard_D2als_v6"
-    zone           = "1"
-    os_type        = "Linux"
+    vm_number          = "001"
+    admin_username     = "vmadmin1"
+    size               = "Standard_D2als_v6"
+    zone               = "1"
+    os_type            = "Linux"
     private_ip_address = "10.0.1.10"
 
     source_image_reference = {
@@ -46,13 +46,13 @@ virtual_machines = {
   }
 
   vm2 = {
-    vm_number      = "002"
-    admin_username = "vmadmin1"
-    size           = "Standard_D2als_v6"
-    zone           = "2"
-    os_type        = "Linux"
+    vm_number          = "002"
+    admin_username     = "vmadmin1"
+    size               = "Standard_D2als_v6"
+    zone               = "2"
+    os_type            = "Linux"
     private_ip_address = "10.0.1.11"
-    
+
     source_image_reference = {
       offer     = "RHEL"
       publisher = "RedHat"
