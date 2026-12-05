@@ -3,7 +3,7 @@ on:
         
 permissions:
     id-token: write
-    contents: write
+    contents: read
 
 jobs:
     terraform-format-check:
@@ -17,11 +17,12 @@ jobs:
 
     terraform-plan:
         runs-on: ubuntu-22.04
+        environment: dev
         needs: terraform-format-check
         defaults:
             run:
                 working-directory: ./terraform
-        
+
         steps:
           - name: Clone Repo
             uses: actions/checkout@v6
@@ -30,8 +31,8 @@ jobs:
             uses: azure/login@v3
             with:
                 client-id: ${{ secrets.AZURE_CLIENT_ID }}
-                tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-                subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+                tenant-id: ${{ vars.AZURE_TENANT_ID }}
+                subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           
           - name: Initialize Terraform
             run: terraform init -backend-config="env/dev/backend.hcl"
