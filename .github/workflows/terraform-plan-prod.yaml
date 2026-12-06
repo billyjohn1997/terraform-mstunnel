@@ -1,0 +1,61 @@
+name: 'terraform - plan - prod'
+
+on:
+    workflow_dispatch:
+    
+    push:
+      branches: [main]
+      paths: 
+        - terraform/*.tf
+        - terraform/env/prod/**
+        - .github/workflows/*-prod.yaml
+
+    pull_request: 
+      branches: [main]
+      paths: 
+        - terraform/*.tf
+        - terraform/env/prod/**
+        - .github/workflows/*-prod.yaml      
+
+concurrency:
+  group: prod-workflows
+  cancel-in-progress: false           
+
+permissions:
+    id-token: write
+    contents: read
+
+jobs:
+    terraform-format-check:
+        runs-on: ubuntu-22.04
+        steps:
+            - name: Clone Repo
+              uses: actions/checkout@v6
+            
+            - name: Terraform FMT Check
+              run: terraform fmt -check -recursive ./terraform
+
+    terraform-plan:
+        runs-on: ubuntu-22.04
+        environment: prod
+        needs: terraform-format-check
+        defaults:
+            run:
+                working-directory: ./terraform
+
+        steps:
+          - name: Clone Repo
+            uses: actions/checkout@v6
+            
+          - name: Authenticate Azure
+            uses: azure/login@v3
+            with:
+                client-id:       ${{ secrets.AZURE_CLIENT_ID }}
+                tenant-id:       ${{ vars.AZURE_TENANT_ID }}
+                subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          
+          - name: Initialize Terraform
+            run: terraform init -backend-config="env/prod/backend.hcl"
+
+          - name: Terraform Plan
+            run: terraform plan -var-file="env/prod/prod.tfvars" -out tf.plan
