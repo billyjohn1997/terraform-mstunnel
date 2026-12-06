@@ -1,6 +1,22 @@
+name: 'terraform - plan - dev'
+
 on:
     workflow_dispatch:
-        
+    
+    push:
+      branches: [main, feature/**]
+      paths: 
+        - terraform/*.tf
+        - terraform/env/dev/**
+        - .github/workflows/*-dev.yaml
+
+    pull_request: 
+      branches: [main]
+      paths: 
+        - terraform/*.tf
+        - terraform/env/dev/**
+        - .github/workflows/*-dev.yaml      
+      
 permissions:
     id-token: write
     contents: read
@@ -30,8 +46,8 @@ jobs:
           - name: Authenticate Azure
             uses: azure/login@v3
             with:
-                client-id: ${{ secrets.AZURE_CLIENT_ID }}
-                tenant-id: ${{ vars.AZURE_TENANT_ID }}
+                client-id:       ${{ secrets.AZURE_CLIENT_ID }}
+                tenant-id:       ${{ vars.AZURE_TENANT_ID }}
                 subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           
           - name: Initialize Terraform
@@ -39,5 +55,3 @@ jobs:
 
           - name: Terraform Plan
             run: terraform plan -var-file="env/dev/dev.tfvars" -out tf.plan
-
- 
