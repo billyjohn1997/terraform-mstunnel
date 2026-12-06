@@ -2,7 +2,11 @@ name: 'terraform - apply - dev'
 
 on:
     workflow_dispatch:
-        
+
+concurrency:
+  group: dev-workflows
+  cancel-in-progress: false      
+
 permissions:
     id-token: write
     contents: read

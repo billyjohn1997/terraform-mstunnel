@@ -16,7 +16,11 @@ on:
         - terraform/*.tf
         - terraform/env/dev/**
         - .github/workflows/*-dev.yaml      
-      
+
+concurrency:
+  group: dev-workflows
+  cancel-in-progress: false           
+
 permissions:
     id-token: write
     contents: read
