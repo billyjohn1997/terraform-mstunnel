@@ -1,6 +1,12 @@
+name: 'terraform - apply - dev'
+
 on:
     workflow_dispatch:
-        
+
+concurrency:
+  group: dev-workflows
+  cancel-in-progress: false      
+
 permissions:
     id-token: write
     contents: read
@@ -15,7 +21,7 @@ jobs:
             - name: Terraform FMT Check
               run: terraform fmt -check -recursive ./terraform
 
-    terraform-plan:
+    terraform-apply:
         runs-on: ubuntu-22.04
         environment: dev
         needs: terraform-format-check
@@ -39,5 +45,8 @@ jobs:
 
           - name: Terraform Plan
             run: terraform plan -var-file="env/dev/dev.tfvars" -out tf.plan
+
+          - name: Terraform Apply
+            run: terraform apply "tf.plan"
 
  
